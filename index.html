@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenkids - Deviens un héros de la Terre</title>
+    <style>
+        /* IMPORTATION D'UNE POLICE ARRONDIE ET FUN */
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+        /* STYLES DE BASE */
+        html {
+            scroll-behavior: smooth; /* Permet un défilement doux quand on clique sur le menu */
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #F0FDF4; 
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: #166534;
+            font-weight: 700;
+        }
+
+        /* HEADER (En-tête) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: sticky; /* Le menu reste en haut quand on descend */
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: #16A34A;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: #F59E0B;
+        }
+
+        nav a {
+            margin-left: 20px;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #F59E0B; /* Devient orange au survol */
+        }
+
+        /* HERO SECTION */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #166534;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: #F59E0B;
+            color: white;
+            padding: 15px 30px;
+            font-size: 20px;
+            font-weight: 900;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #D97706;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow: none;
+        }
+
+        .hero-visual {
+            flex: 1;
+            font-size: 120px;
+            text-align: center;
+        }
+
+        /* SECTION VALEURS (What & How) */
+        .features {
+            background-color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 36px;
+            color: #166534;
+            margin-bottom: 40px;
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: #F0FDF4;
+            border: 3px solid #BBF7D0;
+            border-radius: 20px;
+            padding: 30px 20px;
+            flex: 1;
+            font-size: 18px;
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        /* SECTION FREEBIE (Le Cadeau) */
+        .freebie {
+            padding: 80px 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .freebie h2 {
+            font-size: 36px;
+            color: #166534;
+            margin-bottom: 50px;
+        }
+
+        .freebie-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            background-color: #BBF7D0;
+            padding: 40px;
+            border-radius: 30px;
+        }
+
+        /* Faux document PDF codé en CSS */
+        .pdf-mockup {
+            background-color: white;
+            width: 250px;
+            height: 350px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: -10px 10px 20px rgba(0,0,0,0.1);
+            transform: rotate(-5deg);
+            border: 4px solid #16A34A;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pdf-mockup h3 {
+            color: #16A34A;
+            font-size: 22px;
+            margin: 10px 0;
+            line-height: 1.2;
+        }
+
+        .form-container {
+            flex: 1;
+            text-align: left;
+        }
+
+        .form-container input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #16A34A;
+            border-radius: 15px;
+            font-size: 16px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        .btn-green {
+            background-color: #3B82F6;
+            box-shadow: 0 6px 0 #2563EB;
+            width: 100%;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #14532D;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-links {
+            margin-top: 15px;
+        }
+
+        footer a {
+            color: #86EFAC;
+            margin: 0 10px;
+            font-weight: normal;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE POUR MOBILE */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero, .cards-container, .freebie-content {
+                flex-direction: column;
+                padding: 20px;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+            .pdf-mockup {
+                transform: rotate(0);
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <!-- Un clic sur le logo ramène tout en haut de la page -->
+        <a href="#" class="logo">🦸‍♂️🌱 Green<span>kids</span></a>
+        <nav>
+            <!-- Ces liens pointent vers les ID des sections plus bas (ex: id="mission") -->
+            <a href="#mission">La Mission</a>
+            <a href="#cadeau">Les Défis</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Deviens le super-héros de la Terre ! 🦸‍♀️🌍</h1>
+            <p>Apprends à protéger la planète en t'amusant. Des missions simples pour les enfants qui veulent agir dès aujourd'hui !</p>
+            <!-- Ce bouton fait glisser la page vers le bloc cadeau -->
+            <a href="#cadeau" class="btn">🎁 Je veux mes missions gratuites !</a>
+        </div>
+        <div class="hero-visual">
+            🌍🦸‍♂️
+        </div>
+    </section>
+
+    <!-- SECTION VALEURS (Avec l'ID "mission" pour le menu) -->
+    <section class="features" id="mission">
+        <h2>Sauver la planète  ! 🧩</h2>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">📝</div>
+                <strong>Défis simples :</strong><br>Pour ne rien oublier.
+            </div>
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <strong>Petites missions :</strong><br>À faire à la maison.
+            </div>
+            <div class="card">
+                <div class="card-icon">🏆</div>
+                <strong>Plaisir fou :</strong><br>Fêter chaque victoire !
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION FREEBIE (Avec l'ID "cadeau" pour les boutons) -->
+    <section class="freebie" id="cadeau">
+        <h2>Ton premier cadeau de Super-Héros t'attend ! 🎁</h2>
+        <div class="freebie-content">
+            
+            <div class="pdf-mockup">
+                <div style="font-size: 40px;">🌍</div>
+                <h3>Les 10 missions écolo</h3>
+                <p>à faire comme un héros</p>
+                <div style="font-size: 20px; margin-top: 10px;">💡 💧 ♻️ 🚶‍♂️</div>
+                <div style="background: #16A34A; color: white; padding: 5px 10px; border-radius: 10px; font-size: 12px; margin-top: 20px;">PDF à imprimer</div>
+            </div>
+
+            <form class="form-container" id="form-mission">
+                <input type="text" placeholder="🦸‍♂️ Prénom " id="prenom" required>
+                <input type="email" placeholder="📧 Email des parents" id="email" required>
+                <button type="submit" class="btn btn-green" id="btn-submit">📥 J'ACCEPTE LA MISSION !</button>
+            </form>
+
+        </div>
+    </section>
+
+    <!-- FOOTER (Avec l'ID "contact" pour le menu) -->
+    <footer id="contact">
+        <p>Greenkids © 2026 - Parce que les enfants sont les adultes de demain. 🌱</p>
+        <div class="footer-links">
+            <!-- Liens prêts à relier à tes futures pages de politiques et conditions -->
+            <a href="mentions-legales.html">Mentions légales</a> | 
+            <a href="cgu.html">CGU</a> | 
+            <a href="espace-parents.html">Espace Parents</a> |
+            <a href="mailto:contact@greenkids.fr">Nous contacter</a>
+        </div>
+    </footer>
+
+<script>
+        document.getElementById('form-mission').addEventListener('submit', function(e) {
+            e.preventDefault(); // Empêche la page de se recharger
+
+            // 1. Récupération des données tapées par l'utilisateur
+            const prenomHeros = document.getElementById('prenom').value;
+            const emailParents = document.getElementById('email').value;
+            const btnSubmit = document.getElementById('btn-submit');
+
+            // On change le texte du bouton pendant l'envoi
+            btnSubmit.innerText = "⏳ Envoi en cours...";
+            btnSubmit.disabled = true;
+
+            // 2. L'URL de ton Webhook Make 
+            const makeWebhookUrl = 'https://hook.eu1.make.com/edj81aqkfer0dr1x72dtl8hr24psxs1y  '; // Remplace par ton URL de Webhook Make
+
+            // 3. Envoi des données à Make
+            fetch(makeWebhookUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    prenom: prenomHeros,
+                    email: emailParents
+                })
+            })
+            .then(response => {
+                if(response.ok) {
+                    alert('🎉 Super ! Ton PDF de missions secrètes est en route vers la boîte mail de tes parents !');
+                    document.getElementById('form-mission').reset(); // Vide le formulaire
+                } else {
+                    alert('Oups, il y a eu un petit problème. Demande à un adulte de réessayer !');
+                }
+            })
+            .catch(error => {
+                console.error('Erreur:', error);
+                alert('Erreur de connexion. Vérifie ton internet !');
+            })
+            .finally(() => {
+                // Remet le bouton à la normale
+                btnSubmit.innerText = "📥 J'ACCEPTE LA MISSION !";
+                btnSubmit.disabled = false;
+            });
+        });
+    </script>
+
+
+
+</body>
+</html>
